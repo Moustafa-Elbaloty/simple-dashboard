@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | المنتجات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-store"></i>
+                <span data-i18n="brand">متجري</span>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="home">الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="products.html" class="active">
+                        <i class="fa-solid fa-box"></i>
+                        <span data-i18n="products">المنتجات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="add-product.html">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span data-i18n="add_product">إضافة منتج</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span data-i18n="customers">العملاء</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                    <div class="user-info">
+                        <h4>المدير</h4>
+                        <span>admin@store.com</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <i class="fa-solid fa-bars menu-toggle"></i>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="بحث..." id="searchInput" data-i18n-placeholder="search_placeholder">
+                </div>
+
+                <div class="top-bar-actions">
+                    <div class="actions-group">
+                        <button class="icon-btn" id="themeToggle" title="تغيير الوضع">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                        <button class="icon-btn" id="langToggle" title="Change Language">
+                            <b>EN</b>
+                        </button>
+                        <button class="icon-btn notification-btn" title="الإشعارات">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                    </div>
+
+                    <div class="user-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                        <div class="user-dropdown">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 data-i18n="all_products">كل المنتجات</h1>
+                        <p class="page-subtitle">إدارة وعرض جميع المنتجات</p>
+                    </div>
+                    <a href="add-product.html" class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i>
+                        <span data-i18n="add_new">إضافة جديد</span>
+                    </a>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fa-solid fa-th"></i>
+                            <span>الكل (12)</span>
+                        </button>
+                        <button class="filter-btn" data-filter="electronics">
+                            <i class="fa-solid fa-laptop"></i>
+                            <span>إلكترونيات (5)</span>
+                        </button>
+                        <button class="filter-btn" data-filter="clothes">
+                            <i class="fa-solid fa-shirt"></i>
+                            <span>ملابس (4)</span>
+                        </button>
+                        <button class="filter-btn" data-filter="accessories">
+                            <i class="fa-solid fa-watch"></i>
+                            <span>اكسسوارات (3)</span>
+                        </button>
+                    </div>
+                    <div class="filter-actions">
+                        <select class="filter-select">
+                            <option>ترتيب حسب: الأحدث</option>
+                            <option>ترتيب حسب: الأقدم</option>
+                            <option>ترتيب حسب: السعر (الأعلى)</option>
+                            <option>ترتيب حسب: السعر (الأقل)</option>
+                        </select>
+                        <button class="icon-btn">
+                            <i class="fa-solid fa-filter"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="table-container">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" class="checkbox">
+                                </th>
+                                <th data-i18n="product_image">المنتج</th>
+                                <th data-i18n="product_name">الاسم</th>
+                                <th data-i18n="category">التصنيف</th>
+                                <th data-i18n="price">السعر</th>
+                                <th data-i18n="stock">المخزون</th>
+                                <th data-i18n="status">الحالة</th>
+                                <th data-i18n="actions">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox">
+                                </td>
+                                <td>
+                                    <div class="product-img-cell">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-name-cell">
+                                        <h4>سماعة بلوتوث Pro</h4>
+                                        <span>SKU: PRD-001</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge electronics">إلكترونيات</span></td>
+                                <td><strong>$50.00</strong></td>
+                                <td>
+                                    <div class="stock-cell">
+                                        <span class="stock-badge high">120</span>
+                                    </div>
+                                </td>
+                                <td><span class="status success">متاح</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn edit" title="تعديل">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="action-btn view" title="عرض">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn delete" title="حذف">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox">
+                                </td>
+                                <td>
+                                    <div class="product-img-cell">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-name-cell">
+                                        <h4>لابتوب للألعاب</h4>
+                                        <span>SKU: PRD-002</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge electronics">إلكترونيات</span></td>
+                                <td><strong>$1200.00</strong></td>
+                                <td>
+                                    <div class="stock-cell">
+                                        <span class="stock-badge low">5</span>
+                                    </div>
+                                </td>
+                                <td><span class="status success">متاح</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn edit" title="تعديل">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="action-btn view" title="عرض">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn delete" title="حذف">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox">
+                                </td>
+                                <td>
+                                    <div class="product-img-cell">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-name-cell">
+                                        <h4>قميص قطني</h4>
+                                        <span>SKU: PRD-003</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge clothes">ملابس</span></td>
+                                <td><strong>$29.99</strong></td>
+                                <td>
+                                    <div class="stock-cell">
+                                        <span class="stock-badge medium">45</span>
+                                    </div>
+                                </td>
+                                <td><span class="status success">متاح</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn edit" title="تعديل">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="action-btn view" title="عرض">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn delete" title="حذف">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="checkbox">
+                                </td>
+                                <td>
+                                    <div class="product-img-cell">
+                                        <img src="https://via.placeholder.com/50" alt="Product">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="product-name-cell">
+                                        <h4>ساعة ذكية</h4>
+                                        <span>SKU: PRD-004</span>
+                                    </div>
+                                </td>
+                                <td><span class="category-badge accessories">اكسسوارات</span></td>
+                                <td><strong>$299.00</strong></td>
+                                <td>
+                                    <div class="stock-cell">
+                                        <span class="stock-badge empty">0</span>
+                                    </div>
+                                </td>
+                                <td><span class="status out-of-stock">غير متاح</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn edit" title="تعديل">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </button>
+                                        <button class="action-btn view" title="عرض">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+                                        <button class="action-btn delete" title="حذف">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">4</button>
+                    <button class="pagination-btn">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

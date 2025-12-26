@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | الرئيسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-store"></i>
+                <span data-i18n="brand">متجري</span>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html" class="active">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="home">الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="products.html">
+                        <i class="fa-solid fa-box"></i>
+                        <span data-i18n="products">المنتجات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="add-product.html">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span data-i18n="add_product">إضافة منتج</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span data-i18n="customers">العملاء</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                    <div class="user-info">
+                        <h4>المدير</h4>
+                        <span>admin@store.com</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <i class="fa-solid fa-bars menu-toggle"></i>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="بحث..." id="searchInput" data-i18n-placeholder="search_placeholder">
+                </div>
+
+                <div class="top-bar-actions">
+                    <div class="actions-group">
+                        <button class="icon-btn" id="themeToggle" title="تغيير الوضع">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                        <button class="icon-btn" id="langToggle" title="Change Language">
+                            <b>EN</b>
+                        </button>
+                        <button class="icon-btn notification-btn" title="الإشعارات">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                    </div>
+
+                    <div class="user-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                        <div class="user-dropdown">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <div>
+                        <h1 data-i18n="overview">نظرة عامة</h1>
+                        <p class="welcome-text" data-i18n="welcome_msg">مرحباً بك في لوحة التحكم</p>
+                    </div>
+                    <div class="date-badge">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="card-grid">
+                    <div class="stat-card card-primary">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label" data-i18n="total_sales">إجمالي المبيعات</span>
+                            <h3 class="stat-value">$25,000</h3>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <span>12% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-warning">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label" data-i18n="new_orders">طلبات جديدة</span>
+                            <h3 class="stat-value">150</h3>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <span>8% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-success">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label" data-i18n="total_customers">عدد العملاء</span>
+                            <h3 class="stat-value">1,200</h3>
+                            <div class="stat-change positive">
+                                <i class="fa-solid fa-arrow-up"></i>
+                                <span>15% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card card-danger">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label" data-i18n="revenue">الإيرادات</span>
+                            <h3 class="stat-value">$45,280</h3>
+                            <div class="stat-change negative">
+                                <i class="fa-solid fa-arrow-down"></i>
+                                <span>3% عن الشهر الماضي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts & Tables Section -->
+                <div class="dashboard-grid">
+                    <!-- Recent Orders -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2 data-i18n="recent_orders">أحدث الطلبات</h2>
+                            <a href="#" class="link-btn" data-i18n="view_all">عرض الكل</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="order_id">رقم الطلب</th>
+                                        <th data-i18n="customer_name">العميل</th>
+                                        <th data-i18n="price">المبلغ</th>
+                                        <th data-i18n="date">التاريخ</th>
+                                        <th data-i18n="status">الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="order-id">#1001</span></td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Ahmed+Mohamed&background=random"
+                                                    alt="">
+                                                <span>أحمد محمد</span>
+                                            </div>
+                                        </td>
+                                        <td><strong>$120</strong></td>
+                                        <td>26 ديسمبر 2024</td>
+                                        <td><span class="status success" data-i18n="status_completed">مكتمل</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="order-id">#1002</span></td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Mona+Ali&background=random"
+                                                    alt="">
+                                                <span>منى علي</span>
+                                            </div>
+                                        </td>
+                                        <td><strong>$50</strong></td>
+                                        <td>25 ديسمبر 2024</td>
+                                        <td><span class="status pending" data-i18n="status_pending">قيد الانتظار</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="order-id">#1003</span></td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Sara+Hassan&background=random"
+                                                    alt="">
+                                                <span>سارة حسن</span>
+                                            </div>
+                                        </td>
+                                        <td><strong>$89</strong></td>
+                                        <td>24 ديسمبر 2024</td>
+                                        <td><span class="status success" data-i18n="status_completed">مكتمل</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="order-id">#1004</span></td>
+                                        <td>
+                                            <div class="customer-cell">
+                                                <img src="https://ui-avatars.com/api/?name=Khaled+Omar&background=random"
+                                                    alt="">
+                                                <span>خالد عمر</span>
+                                            </div>
+                                        </td>
+                                        <td><strong>$200</strong></td>
+                                        <td>23 ديسمبر 2024</td>
+                                        <td><span class="status cancelled">ملغي</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Top Products -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h2 data-i18n="top_products">المنتجات الأكثر مبيعاً</h2>
+                            <a href="products.html" class="link-btn" data-i18n="view_all">عرض الكل</a>
+                        </div>
+                        <div class="products-list">
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/60" alt="">
+                                <div class="product-info">
+                                    <h4>سماعة بلوتوث Pro</h4>
+                                    <p>120 قطعة مباعة</p>
+                                </div>
+                                <div class="product-price">$50.00</div>
+                            </div>
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/60" alt="">
+                                <div class="product-info">
+                                    <h4>لابتوب للألعاب</h4>
+                                    <p>85 قطعة مباعة</p>
+                                </div>
+                                <div class="product-price">$1200.00</div>
+                            </div>
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/60" alt="">
+                                <div class="product-info">
+                                    <h4>ساعة ذكية</h4>
+                                    <p>95 قطعة مباعة</p>
+                                </div>
+                                <div class="product-price">$299.00</div>
+                            </div>
+                            <div class="product-item">
+                                <img src="https://via.placeholder.com/60" alt="">
+                                <div class="product-info">
+                                    <h4>كاميرا احترافية</h4>
+                                    <p>45 قطعة مباعة</p>
+                                </div>
+                                <div class="product-price">$899.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

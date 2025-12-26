@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | إضافة منتج</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-store"></i>
+                <span data-i18n="brand">متجري</span>
+            </div>
+            <ul class="nav-menu">
+                <li>
+                    <a href="index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span data-i18n="home">الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="products.html">
+                        <i class="fa-solid fa-box"></i>
+                        <span data-i18n="products">المنتجات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="add-product.html" class="active">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <span data-i18n="add_product">إضافة منتج</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="customers.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span data-i18n="customers">العملاء</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                    <div class="user-info">
+                        <h4>المدير</h4>
+                        <span>admin@store.com</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <i class="fa-solid fa-bars menu-toggle"></i>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="بحث..." id="searchInput" data-i18n-placeholder="search_placeholder">
+                </div>
+
+                <div class="top-bar-actions">
+                    <div class="actions-group">
+                        <button class="icon-btn" id="themeToggle" title="تغيير الوضع">
+                            <i class="fa-regular fa-moon"></i>
+                        </button>
+                        <button class="icon-btn" id="langToggle" title="Change Language">
+                            <b>EN</b>
+                        </button>
+                        <button class="icon-btn notification-btn" title="الإشعارات">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                    </div>
+
+                    <div class="user-menu">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=4f46e5&color=fff" alt="Admin">
+                        <div class="user-dropdown">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div>
+                        <h1 data-i18n="add_product">إضافة منتج جديد</h1>
+                        <p class="page-subtitle">أضف منتج جديد إلى المتجر</p>
+                    </div>
+                    <a href="products.html" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>عودة للمنتجات</span>
+                    </a>
+                </div>
+
+                <!-- Form Container -->
+                <div class="form-container">
+                    <form id="addProductForm">
+                        <!-- Product Information Section -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fa-solid fa-info-circle"></i>
+                                <h3>معلومات المنتج الأساسية</h3>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-i18n="product_name">
+                                        اسم المنتج <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" placeholder="مثال: قميص قطني" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        رمز المنتج (SKU) <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" placeholder="PRD-001" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label data-i18n="product_desc">
+                                    وصف المنتج <span class="required">*</span>
+                                </label>
+                                <textarea class="form-control" rows="4" placeholder="أضف وصفاً تفصيلياً للمنتج..."
+                                    required></textarea>
+                                <small class="form-hint">اكتب وصفاً جذاباً وواضحاً للمنتج</small>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-i18n="category">
+                                        التصنيف <span class="required">*</span>
+                                    </label>
+                                    <select class="form-control" required>
+                                        <option value="">اختر التصنيف</option>
+                                        <option data-i18n="cat_electronics">إلكترونيات</option>
+                                        <option data-i18n="cat_clothes">ملابس</option>
+                                        <option data-i18n="cat_accessories">اكسسوارات</option>
+                                        <option>أحذية</option>
+                                        <option>مستحضرات تجميل</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        العلامة التجارية
+                                    </label>
+                                    <input type="text" class="form-control" placeholder="مثال: Nike">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pricing Section -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                                <h3>التسعير والمخزون</h3>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label data-i18n="price">
+                                        السعر ($) <span class="required">*</span>
+                                    </label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-dollar-sign"></i>
+                                        <input type="number" class="form-control" placeholder="0.00" step="0.01"
+                                            required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        سعر التخفيض ($)
+                                    </label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-tag"></i>
+                                        <input type="number" class="form-control" placeholder="0.00" step="0.01">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label data-i18n="stock">
+                                        الكمية في المخزون <span class="required">*</span>
+                                    </label>
+                                    <div class="input-with-icon">
+                                        <i class="fa-solid fa-box"></i>
+                                        <input type="number" class="form-control" placeholder="0" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>
+                                        تكلفة المنتج ($)
+                                    </label>
+                                    <input type="number" class="form-control" placeholder="0.00" step="0.01">
+                                    <small class="form-hint">التكلفة الفعلية للمنتج</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        الحد الأدنى للمخزون
+                                    </label>
+                                    <input type="number" class="form-control" placeholder="10">
+                                    <small class="form-hint">سيتم التنبيه عند الوصول لهذا الحد</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Images Section -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fa-solid fa-image"></i>
+                                <h3>صور المنتج</h3>
+                            </div>
+
+                            <div class="upload-area">
+                                <div class="upload-icon">
+                                    <i class="fa-solid fa-cloud-upload"></i>
+                                </div>
+                                <h4>اسحب الصور هنا أو انقر للتحميل</h4>
+                                <p>يمكنك تحميل حتى 5 صور بحد أقصى 5MB لكل صورة</p>
+                                <input type="file" id="productImages" accept="image/*" multiple hidden>
+                                <button type="button" class="btn btn-outline"
+                                    onclick="document.getElementById('productImages').click()">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                    اختر الصور
+                                </button>
+                            </div>
+
+                            <div class="images-preview" id="imagesPreview"></div>
+                        </div>
+
+                        <!-- Additional Info Section -->
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fa-solid fa-cog"></i>
+                                <h3>معلومات إضافية</h3>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>
+                                        الوزن (كجم)
+                                    </label>
+                                    <input type="number" class="form-control" placeholder="0.00" step="0.01">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>
+                                        الأبعاد (سم)
+                                    </label>
+                                    <input type="text" class="form-control" placeholder="مثال: 10 x 5 x 3">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>الكلمات المفتاحية</label>
+                                <input type="text" class="form-control" placeholder="افصل الكلمات بفاصلة">
+                                <small class="form-hint">مثال: قميص، قطن، رجالي، صيفي</small>
+                            </div>
+
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox">
+                                    <span>منتج مميز</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox" checked>
+                                    <span>متاح للبيع</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" class="checkbox">
+                                    <span>شحن مجاني</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fa-solid fa-times"></i>
+                                إلغاء
+                            </button>
+                            <button type="button" class="btn btn-outline">
+                                <i class="fa-solid fa-save"></i>
+                                حفظ كمسودة
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-check"></i>
+                                <span data-i18n="save_btn">نشر المنتج</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
