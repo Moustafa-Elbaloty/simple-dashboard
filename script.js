@@ -1,3 +1,27 @@
+// ===== Popup يظهر أول زيارة فقط =====
+window.addEventListener("load", () => {
+    // لو الزائر شاف الرسالة قبل كده -> متظهرش تاني
+    if (localStorage.getItem("devPopupShown") === "yes") return;
+
+    const popup = document.getElementById("dev-popup");
+    if (!popup) return; // احتياطي لو نسيت تحط الـ HTML في صفحة
+
+    // طلوع + fade in
+    setTimeout(() => {
+        popup.style.top = "20px";
+        popup.style.opacity = "1";
+    }, 300);
+
+    // نزول + fade out بعد 4 ثواني
+    setTimeout(() => {
+        popup.style.top = "-100px";
+        popup.style.opacity = "0";
+    }, 4300);
+
+    // تسجيل إنه اتعرض مرة
+    localStorage.setItem("devPopupShown", "yes");
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     // ================= DOM Elements =================
     const sidebar = document.querySelector('.sidebar');
